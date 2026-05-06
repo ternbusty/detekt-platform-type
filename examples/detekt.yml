@@ -1,0 +1,6 @@
+custom-rules:
+  active: true
+  PlatformTypeUnhandled:
+    active: true
+  PlatformTypeAudit:
+    active: true
