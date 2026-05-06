@@ -8,3 +8,24 @@ pre-commit:
     ktlint-check:
       glob: "*.{kt,kts}"
       run: ./gradlew ktlintCheck --quiet
+
+# Enforce Conventional Commits (https://www.conventionalcommits.org/) on the
+# subject line. Allowed types match the Angular convention. Merge / Revert /
+# fixup! / squash! commits produced by git rebase or git revert workflows are
+# allowed through unmodified.
+commit-msg:
+  commands:
+    conventional:
+      run: |
+        subject=$(head -n1 "{1}")
+        if echo "$subject" | grep -qE '^(Merge |Revert |fixup!|squash!|amend!)'; then
+          exit 0
+        fi
+        if echo "$subject" | grep -qE '^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([^)]+\))?!?: .+'; then
+          exit 0
+        fi
+        echo "Commit subject must follow Conventional Commits:"
+        echo "  <type>(<optional scope>)!?: <description>"
+        echo "Allowed types: build, chore, ci, docs, feat, fix, perf, refactor, revert, style, test"
+        echo "Got: $subject"
+        exit 1
